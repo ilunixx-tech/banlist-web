@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banlist — Přehled trestů</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="container">
+    <header class="header">
+        <div>
+            <h1>Banlist</h1>
+            <p class="subtitle">Trvalá historie udělených trestů (BAN, MUTE, WARN)</p>
+        </div>
+        <div class="search-box">
+            <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Vyhledat hráče podle jména..."
+                    autocomplete="off"
+            />
+        </div>
+    </header>
+
+    <section class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Jméno</th>
+                <th>Důvod</th>
+                <th>Doba trvání</th>
+                <th>Uděleno</th>
+                <th>Stav</th>
+            </tr>
+            </thead>
+            <tbody id="punishmentsBody">
+            <tr>
+                <td colspan="5" class="empty">Načítání dat...</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
