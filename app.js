@@ -61,6 +61,27 @@ function getStatusInfo(row) {
     return { label: "Aktivní", cls: "status-active" };
 }
 
+function escapeHtml(str) {
+    return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+function escapeAttr(str) {
+    return escapeHtml(str).replaceAll("'", "&#39;");
+}
+
+function createPlayerHeadHtml(playerName) {
+    const cleanName = (playerName || "Steve").trim() || "Steve";
+    const safeUrlName = encodeURIComponent(cleanName);
+    const safeAlt = escapeAttr(`Hlava hráče ${cleanName}`);
+    const fallbackUrl = "https://mc-heads.net/avatar/MHF_Steve/32";
+
+    return `<img src="https://mc-heads.net/avatar/${safeUrlName}/32" alt="${safeAlt}" width="28" height="28" loading="lazy" class="player-head" onerror="this.onerror=null;this.src='${fallbackUrl}';">`;
+}
+
 function renderTable(filterText = "") {
     const q = filterText.trim().toLowerCase();
     const filtered = q
@@ -75,25 +96,27 @@ function renderTable(filterText = "") {
     tbody.innerHTML = filtered
         .map((row) => {
             const st = getStatusInfo(row);
+            const playerName = row.player || "Neznámý";
+            const typeLabel = row.type || "TREST";
+            const typeCls = `type-${String(typeLabel).toLowerCase()}`;
+
             return `
         <tr>
-          <td><span class="badge">${escapeHtml(row.type || "TREST")}</span>${escapeHtml(row.player)}</td>
+          <td>
+            <div class="player-cell">
+              ${createPlayerHeadHtml(playerName)}
+              <span>${escapeHtml(playerName)}</span>
+              <span class="badge ${escapeAttr(typeCls)}">${escapeHtml(typeLabel)}</span>
+            </div>
+          </td>
           <td>${escapeHtml(row.reason || "-")}</td>
           <td>${escapeHtml(row.durationText || "-")}</td>
           <td>${escapeHtml(formatDate(row.createdAt))}</td>
-          <td class="${st.cls}">${st.label}</td>
+          <td><span class="badge ${escapeAttr(st.cls)}">${escapeHtml(st.label)}</span></td>
         </tr>
       `;
         })
         .join("");
-}
-
-function escapeHtml(str) {
-    return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
 }
 
 async function loadPunishments() {
