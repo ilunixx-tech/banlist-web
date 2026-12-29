@@ -1,5 +1,5 @@
 // Sem později dáš veřejnou URL backendu, např. "https://tvuj-backend.example.com"
-const API_BASE_URL = "";
+const API_BASE_URL = "http://localhost:3000";
 
 const tbody = document.getElementById("punishmentsBody");
 const searchInput = document.getElementById("searchInput");
