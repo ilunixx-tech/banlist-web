@@ -1,115 +1,265 @@
+:root {
+    --bg-main: #0b0f17;
+    --bg-surface: #121826;
+    --bg-surface-2: #182032;
+    --bg-hover: #1e283e;
+    --text-main: #eef2ff;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.18);
+
+    --ban-bg: rgba(239, 68, 68, 0.14);
+    --ban-fg: #fca5a5;
+    --ban-border: rgba(239, 68, 68, 0.35);
+
+    --mute-bg: rgba(245, 158, 11, 0.14);
+    --mute-fg: #fcd34d;
+    --mute-border: rgba(245, 158, 11, 0.35);
+
+    --warn-bg: rgba(250, 204, 21, 0.14);
+    --warn-fg: #fef08a;
+    --warn-border: rgba(250, 204, 21, 0.35);
+
+    --ok-bg: rgba(34, 197, 94, 0.14);
+    --ok-fg: #86efac;
+    --ok-border: rgba(34, 197, 94, 0.35);
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+            radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+            radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.1), transparent 45%),
+            var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 32px 18px;
 }
 
-.container {
+/* Hlavní kontejner */
+.container,
+main,
+.banlist-wrapper {
     max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 16px;
+    margin: 0 auto;
 }
 
-.header {
+/* Hlavička */
+header,
+.header,
+.top-bar {
+    background: linear-gradient(180deg, var(--bg-surface-2), var(--bg-surface));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    margin-bottom: 24px;
 }
 
-h1 {
-    margin: 0 0 4px;
-    font-size: 28px;
+h1,
+.title {
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
-.subtitle {
-    margin: 0;
-    color: #94a3b8;
-    font-size: 14px;
+.subtitle,
+.description,
+header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
 }
 
-.search-box input {
-    width: 280px;
-    max-width: 100%;
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: #f8fafc;
-    font-size: 14px;
+/* Ovládací lišta / vyhledávání / filtry */
+.controls,
+.toolbar,
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-.search-box input:focus {
-    outline: 2px solid #38bdf8;
-    border-color: transparent;
-}
-
-.table-wrap {
-    overflow-x: auto;
-    background: #1e293b;
-    border: 1px solid #334155;
+input[type="text"],
+input[type="search"],
+select {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
     border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+button,
+.btn {
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.12s, border-color 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--bg-hover);
+    border-color: rgba(148, 163, 184, 0.32);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* Tabulka trestů */
+.table-wrap,
+.table-container {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
+    min-width: 680px;
 }
 
-th, td {
-    padding: 12px 14px;
-    border-bottom: 1px solid #334155;
-    white-space: nowrap;
+thead {
+    background: rgba(15, 23, 42, 0.75);
+    border-bottom: 1px solid var(--border);
 }
 
 th {
-    background: #0b1220;
-    color: #cbd5e1;
-    font-size: 13px;
+    padding: 14px 16px;
+    font-size: 0.78rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    font-size: 0.94rem;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: background 0.15s ease;
 }
 
 tbody tr:hover {
-    background: #273549;
+    background: var(--bg-hover);
 }
 
-.badge {
-    display: inline-block;
-    padding: 2px 8px;
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Štítky typů a stavů */
+.badge,
+.tag,
+.type-badge,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 0.78rem;
     font-weight: 700;
-    margin-right: 8px;
-    background: #334155;
-    color: #f8fafc;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
 }
 
-.status-active {
-    color: #f87171;
-    font-weight: 600;
+.ban,
+.type-ban,
+.badge-ban {
+    background: var(--ban-bg);
+    color: var(--ban-fg);
+    border-color: var(--ban-border);
 }
 
+.mute,
+.type-mute,
+.badge-mute {
+    background: var(--mute-bg);
+    color: var(--mute-fg);
+    border-color: var(--mute-border);
+}
+
+.warn,
+.type-warn,
+.badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border-color: var(--warn-border);
+}
+
+.active,
+.status-active,
+.badge-active {
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    border-color: var(--ok-border);
+}
+
+.revoked,
+.expired,
+.inactive,
+.status-revoked,
 .status-expired {
-    color: #fbbf24;
-    font-weight: 600;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+    border-color: rgba(148, 163, 184, 0.25);
 }
 
-.status-revoked {
-    color: #94a3b8;
-    font-weight: 600;
-}
-
-.empty {
+/* Prázdný stav / zprávy */
+.empty,
+.no-data,
+.empty-state {
     text-align: center;
-    color: #94a3b8;
-    padding: 24px;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    header,
+    .header {
+        padding: 18px;
+    }
 }
